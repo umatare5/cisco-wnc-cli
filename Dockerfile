@@ -9,7 +9,7 @@ ARG TARGETPLATFORM
 # The controller presents a certificate, so the trust store has to be present even
 # though nothing else is. It comes from a pinned image rather than the build context,
 # which is what lets `make image` and goreleaser share one Dockerfile.
-COPY --from=alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
+COPY --from=alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
 COPY LICENSE NOTICE /
 COPY $TARGETPLATFORM/wnc /wnc
 
